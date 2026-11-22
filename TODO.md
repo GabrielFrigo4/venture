@@ -6,10 +6,10 @@
 
 ## 📊 Status dos Produtos & Iniciativas
 
-| Produto       | Foco Operacional                                        |  Maturidade  | Tecnologias Centrais                     |
-| :------------ | :------------------------------------------------------ | :----------: | :--------------------------------------- |
-| **OptiLaser** | Motor de Roteirização VRPTW & Copiloto para Laser Médic | 🟢 Funcional | Go, Google OR-Tools, PocketBase, Podman  |
-| **Venture**   | Hub orquestrador, Makefile, automação e governança      |  🟢 Estável  | POSIX Makefile, Shell, GitHub Actions CI |
+| Produto       | Foco Operacional                                         |  Maturidade  | Tecnologias Centrais                     |
+| :------------ | :------------------------------------------------------- | :----------: | :--------------------------------------- |
+| **OptiLaser** | Motor de Roteirização VRPTW & Copiloto para Laser Médico | 🟢 Funcional | Go, Google OR-Tools, PocketBase, Podman  |
+| **Venture**   | Hub orquestrador, Makefile, automação e governança       |  🟢 Estável  | POSIX Makefile, Shell, GitHub Actions CI |
 
 ---
 

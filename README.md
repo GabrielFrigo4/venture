@@ -9,7 +9,7 @@
 [![Backend: Go](https://img.shields.io/badge/Backend-Go-00ADD8?logo=go&logoColor=white)](https://go.dev)
 [![Engine: OR-Tools](https://img.shields.io/badge/Engine-Google%20OR--Tools-4285F4?logo=google&logoColor=white)](https://developers.google.com/optimization)
 [![Database: PocketBase](https://img.shields.io/badge/Database-PocketBase-B8DBE8?logo=pocketbase&logoColor=white)](https://pocketbase.io)
-[![CI](https://github.com/GabrielFrigo4/venture/actions/workflows/submodules.yml/badge.svg)](https://github.com/GabrielFrigo4/venture/actions/workflows/submodules.yml)
+[![CI](https://github.com/GabrielFrigo4/venture/actions/workflows/ci.yml/badge.svg)](https://github.com/GabrielFrigo4/venture/actions/workflows/ci.yml)
 [![Ecosystem](https://img.shields.io/badge/Ecosystem-Federated_Hub-purple.svg)](https://github.com/GabrielFrigo4)
 
 </div>
