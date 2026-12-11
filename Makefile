@@ -7,7 +7,11 @@ MAKEFLAGS += --no-print-directory -s
 # Makefile: Venture Hub Orchestrator
 # ----------------------------------------------------------------
 
-.PHONY: help clone pull upgit status test audit format prettier lint-format hooks ci main clean
+UI = sh .scripts/ui.sh
+ACTIONS_REPOS = . OptiLaser
+
+.PHONY: help clone pull upgit status test audit format prettier lint-format hooks ci main clean \
+	actions actions-audit actions-logs actions-logs-all actions-rerun actions-cancel
 
 PRIVATE_REPOS = \
 	"OptiLaser:GabrielFrigo4/optilaser"
@@ -22,28 +26,32 @@ PRETTIER_FIND = find . -type f \
 ### HELP & DOCUMENTATION
 ### ================================
 help:
-	_e=$$'\e'; \
-	cmd() { printf "    $${_e}[36mmake %-22s$${_e}[0m %s\n" "$$1" "$$2"; }; \
-	sec() { printf "\n  $${_e}[1;33m%s$${_e}[0m\n" "$$1"; }; \
-	printf "\n  $${_e}[1;37mVenture Hub — Orquestrador Soberano de Produtos & Startups$${_e}[0m\n"; \
-	printf "  ===============================================================\n"; \
-	sec "Sincronização & Repositórios:"; \
-	cmd "clone"          "Inicializa submódulos públicos e clona OptiLaser via SSH"; \
-	cmd "main"           "Alterna submódulos e repositórios clonados para a branch main"; \
-	cmd "pull"           "Atualiza repositórios de venture com o GitHub"; \
-	cmd "upgit"          "Atualiza todos os repositórios Git encontrados recursivamente"; \
-	sec "Diagnóstico & Status:"; \
-	cmd "status"         "Exibe status Git resumido dos produtos"; \
-	cmd "hooks"          "Configura e aplica permissões canônicas em .githooks"; \
-	sec "Qualidade & Testes:"; \
-	cmd "test"           "Valida integridade e sintaxe de shell scripts"; \
-	cmd "audit"          "Executa auditoria estática de integridade e padrões"; \
-	cmd "format"         "Formata recursivamente arquivos (MD, JSON, YAML, HTML, CSS) com Prettier"; \
-	cmd "prettier"       "Formata recursivamente arquivos (MD, JSON, YAML, HTML, CSS) com Prettier"; \
-	cmd "lint-format"    "Valida formatação recursiva sem alterar arquivos"; \
-	cmd "ci"             "Executa pipeline local completa de validação"; \
-	sec "Manutenção & Limpeza:"; \
-	cmd "clean"          "Remove artefatos temporários, caches e ambientes virtuais (.venv)"; \
+	. .scripts/ui.sh; \
+	_ui_help_header "Venture Hub — Orquestrador Soberano de Produtos & Startups"; \
+	_ui_help_sec "Sincronização & Repositórios:"; \
+	_ui_help_cmd "clone"          "Inicializa submódulos públicos e clona OptiLaser via SSH"; \
+	_ui_help_cmd "main"           "Alterna submódulos e repositórios clonados para a branch main"; \
+	_ui_help_cmd "pull"           "Atualiza repositórios de venture com o GitHub"; \
+	_ui_help_cmd "upgit"          "Atualiza todos os repositórios Git encontrados recursivamente"; \
+	_ui_help_sec "Diagnóstico & Status:"; \
+	_ui_help_cmd "status"         "Exibe status Git resumido dos produtos"; \
+	_ui_help_cmd "hooks"          "Configura e aplica permissões canônicas em .githooks"; \
+	_ui_help_sec "Qualidade & Testes:"; \
+	_ui_help_cmd "test"           "Valida integridade e sintaxe de shell scripts"; \
+	_ui_help_cmd "audit"          "Executa auditoria estática de integridade e padrões"; \
+	_ui_help_cmd "format"         "Formata recursivamente arquivos (MD, JSON, YAML, HTML, CSS) com Prettier"; \
+	_ui_help_cmd "prettier"       "Formata recursivamente arquivos (MD, JSON, YAML, HTML, CSS) com Prettier"; \
+	_ui_help_cmd "lint-format"    "Valida formatação recursiva sem alterar arquivos"; \
+	_ui_help_cmd "ci"             "Executa pipeline local completa de validação"; \
+	_ui_help_sec "CI/CD & GitHub Actions:"; \
+	_ui_help_cmd "actions"        "Exibe resumo dos workflows recentes no GitHub Actions"; \
+	_ui_help_cmd "actions-audit"  "Audita workflows e status de execução no GitHub Actions"; \
+	_ui_help_cmd "actions-logs"   "Exibe logs dos workflows com falha"; \
+	_ui_help_cmd "actions-logs-all" "Exibe logs de todos os workflows recentes"; \
+	_ui_help_cmd "actions-rerun"  "Reexecuta workflows com falha"; \
+	_ui_help_cmd "actions-cancel" "Cancela execuções em andamento no GitHub Actions"; \
+	_ui_help_sec "Manutenção & Limpeza:"; \
+	_ui_help_cmd "clean"          "Remove artefatos temporários, caches e ambientes virtuais (.venv)"; \
 	echo ""
 
 ### ================================
@@ -51,77 +59,73 @@ help:
 ### ================================
 clone:
 	if [ -f ".gitmodules" ]; then \
-		echo "📦 Inicializando submódulos públicos..."; \
+		$(UI) step "Inicializando submódulos públicos..."; \
 		git submodule update --init --recursive; \
-		printf "✅ Submódulos públicos inicializados!\n\n"; \
+		$(UI) ok "Submódulos públicos inicializados!"; \
 	fi
-	echo "🔐 Verificando repositórios privados..."
+	$(UI) step "Verificando repositórios privados..."
 	for entry in $(PRIVATE_REPOS); do \
 		dir=$${entry%%:*}; \
 		repo=$${entry##*:}; \
 		if [ -e "$$dir/.git" ]; then \
-			echo "  ℹ️  $$dir já clonado."; \
+			$(UI) info "$$dir já clonado."; \
 		elif git clone "git@github.com:$$repo.git" "$$dir" 2> "/dev/null"; then \
-			echo "  ✅ $$dir clonado com sucesso via SSH!"; \
+			$(UI) ok "$$dir clonado com sucesso via SSH!"; \
 		elif gh repo clone "$$repo" "$$dir" 2> "/dev/null"; then \
-			echo "  ✅ $$dir clonado com sucesso via gh CLI!"; \
+			$(UI) ok "$$dir clonado com sucesso via gh CLI!"; \
 		else \
-			echo "  ⚠️  $$dir: clone falhou (verifique SSH ou login no gh)."; \
+			$(UI) warn "$$dir: clone falhou (verifique SSH ou login no gh)."; \
 		fi; \
 	done
-	echo ""
 	$(MAKE) main
-	echo "🎉 Venture pronto!"
+	$(UI) ok "Venture pronto!"
 
 main:
-	echo "🌿 Alternando ecossistema para a branch main..."
+	$(UI) step "Alternando ecossistema para a branch main..."
 	if [ -f ".gitmodules" ]; then \
 		git submodule foreach --quiet --recursive 'git checkout main 2> "/dev/null" || git switch main 2> "/dev/null" || true' 2> "/dev/null" || true; \
 	fi
 	for entry in $(PRIVATE_REPOS); do \
 		r=$${entry%%:*}; \
 		if [ -e "$$r/.git" ]; then \
-			echo "  🌿 $$r -> main"; \
-			git -C "$$r" checkout main 2> "/dev/null" || git -C "$$r" switch main 2> "/dev/null" || echo "  ⚠️  $$r: falha ao alternar para main."; \
+			$(UI) sub "$$r -> main"; \
+			git -C "$$r" checkout main 2> "/dev/null" || git -C "$$r" switch main 2> "/dev/null" || $(UI) warn "$$r: falha ao alternar para main."; \
 		else \
-			echo "  ⏭️  $$r: não clonado, pulando."; \
+			$(UI) info "$$r: não clonado, pulando."; \
 		fi; \
 	done
-	printf "✅ Repositórios ativos configurados na branch main!\n\n"
+	$(UI) ok "Repositórios ativos configurados na branch main!"
 
 pull: main
 	if [ -f ".gitmodules" ]; then \
-		echo "🔄 Sincronizando submódulos públicos..."; \
+		$(UI) step "Sincronizando submódulos públicos..."; \
 		git submodule update --remote --merge 2> "/dev/null" || true; \
 	fi
 	for entry in $(PRIVATE_REPOS); do \
 		r=$${entry%%:*}; \
 		if [ -e "$$r/.git" ]; then \
-			echo "⬇️  Pulling $$r..."; \
-			git -C "$$r" pull --ff-only 2> "/dev/null" || git -C "$$r" pull || echo "⚠️  $$r: pull falhou."; \
+			$(UI) sub "Pulling $$r..."; \
+			git -C "$$r" pull --ff-only 2> "/dev/null" || git -C "$$r" pull || $(UI) warn "$$r: pull falhou."; \
 		fi; \
 	done
-	echo "✅ Sincronização concluída!"
+	$(UI) ok "Sincronização concluída!"
 
 upgit:
-	echo "🔄 Atualizando repositórios Git..."
+	$(UI) step "Atualizando repositórios Git..."
 	find . \( -type d -name ".git" -print -prune \) -o \( -type f -name ".git" -print \) 2> "/dev/null" | awk '{ n=split($$0, a, "/"); print n, $$0 }' | sort -n -k1,1 | cut -d' ' -f2- | while read -r g; do \
 		d="$$(dirname "$$g")"; \
-		echo "# ----------------------------------------------------------------"; \
-		echo "# $$d"; \
-		echo "# ----------------------------------------------------------------"; \
-		git -C "$$d" pull --ff-only 2> "/dev/null" || git -C "$$d" pull || echo "⚠️  Falha ao atualizar $$d"; \
-		echo ""; \
+		$(UI) sub "$$d"; \
+		git -C "$$d" pull --ff-only 2> "/dev/null" || git -C "$$d" pull || $(UI) warn "Falha ao atualizar $$d"; \
 	done
-	echo "✅ Repositórios Git atualizados!"
+	$(UI) ok "Repositórios Git atualizados!"
 
 status:
 	if [ -f ".gitmodules" ]; then \
-		echo "=== 🌐 Submódulos Públicos ==="; \
+		$(UI) step "Submódulos Públicos"; \
 		git submodule status; \
 		echo ""; \
 	fi
-	echo "=== 🚀 Venture Products ==="
+	$(UI) step "Venture Products"
 	for entry in $(PRIVATE_REPOS); do \
 		r=$${entry%%:*}; \
 		if [ -e "$$r/.git" ]; then \
@@ -142,22 +146,22 @@ hooks:
 		r=$${entry%%:*}; \
 		[ -e "$$r/.git" ] && git -C "$$r" config core.hooksPath .githooks 2> "/dev/null" || true; \
 	done
-	echo "✅ Hooks configurados com sucesso em .githooks!"
+	$(UI) ok "Hooks configurados com sucesso em .githooks!"
 
 test:
-	echo "🧪 Validando integridade e scripts de automação..."
+	$(UI) step "Validando integridade e scripts de automação..."
 	find . -type f -name "*.sh" -not -path "*/.git/*" -not -path "*/OSS/*" -not -path "*/.venv/*" -not -path "*/node_modules/*" -not -path "*/OptiLaser/*" -exec sh -n {} +
 	if [ -d ".githooks" ]; then \
 		find .githooks -type f -exec sh -n {} +; \
 	fi
-	echo "✅ Validação de sintaxe aprovada!"
+	$(UI) ok "Validação de sintaxe aprovada!"
 
 audit: test
-	echo "🔍 Executando auditoria estática de integridade e padrões..."
+	$(UI) step "Executando auditoria estática de integridade e padrões..."
 	if [ -d ".githooks" ]; then \
 		for h in .githooks/*; do \
 			if [ -f "$$h" ] && [ ! -x "$$h" ]; then \
-				echo "❌ Gancho sem permissão executável: $$h" >&2; \
+				$(UI) err "Gancho sem permissão executável: $$h"; \
 				exit 1; \
 			fi; \
 		done; \
@@ -165,59 +169,80 @@ audit: test
 	for entry in $(PRIVATE_REPOS); do \
 		r=$${entry%%:*}; \
 		if ! grep -Fxq "$$r/" .gitignore 2> "/dev/null" && ! grep -Fxq "/$$r/" .gitignore 2> "/dev/null" && ! grep -Fxq "$$r" .gitignore 2> "/dev/null"; then \
-			echo "❌ Repositório privado ausente do .gitignore: $$r" >&2; \
+			$(UI) err "Repositório privado ausente do .gitignore: $$r"; \
 			exit 1; \
 		fi; \
 	done
 	_tmp=$$(git ls-files | grep -E '(__pycache__/|\.pyc$$|\.DS_Store$$|\.bak$$|\.swp$$|\.tmp$$)' || true); \
 	if [ -n "$$_tmp" ]; then \
-		echo "❌ Arquivos temporários rastreados: $$_tmp" >&2; \
+		$(UI) err "Arquivos temporários rastreados: $$_tmp"; \
 		exit 1; \
 	fi
 	git ls-files | while IFS= read -r p; do \
 		if [ -f "$$p" ] && grep -q -E '^(<<<<<<< |>>>>>>> )' "$$p" 2> "/dev/null"; then \
-			echo "❌ Marcador de conflito encontrado em: $$p" >&2; \
+			$(UI) err "Marcador de conflito encontrado em: $$p"; \
 			exit 1; \
 		fi; \
 	done
-	echo "✅ Auditoria estática aprovada!"
+	$(UI) ok "Auditoria estática aprovada!"
 
 format:
-	echo "🎨 Formatando arquivos (MD, JSON, YAML, HTML, CSS) com Prettier recursivamente..."
+	$(UI) step "Formatando arquivos (MD, JSON, YAML, HTML, CSS) com Prettier recursivamente..."
 	_run() { $(PRETTIER_FIND) -exec "$$@" --write {} +; }; \
 	if command -v prettier > "/dev/null" 2>&1; then \
 		_run prettier; \
 	elif command -v npx > "/dev/null" 2>&1; then \
 		_run npx --yes prettier; \
 	else \
-		echo "⚠️ Prettier não encontrado no PATH."; \
+		$(UI) warn "Prettier não encontrado no PATH."; \
 		exit 0; \
 	fi
-	echo "✅ Todos os arquivos do Venture foram formatados recursivamente!"
+	$(UI) ok "Todos os arquivos do Venture foram formatados recursivamente!"
 
 prettier: format
 
 lint-format:
-	echo "🔍 Validando formatação (MD, JSON, YAML, HTML, CSS) com Prettier..."
+	$(UI) step "Validando formatação (MD, JSON, YAML, HTML, CSS) com Prettier..."
 	_run() { $(PRETTIER_FIND) -exec "$$@" --check {} +; }; \
 	if command -v prettier > "/dev/null" 2>&1; then \
 		_run prettier || exit 1; \
 	elif command -v npx > "/dev/null" 2>&1; then \
 		_run npx --yes prettier || exit 1; \
 	else \
-		echo "ℹ️ Prettier não instalado; pulando validação."; \
+		$(UI) info "Prettier não instalado; pulando validação."; \
 		exit 0; \
 	fi
-	echo "✅ Formatação 100% em conformidade!"
+	$(UI) ok "Formatação 100% em conformidade!"
 
 ci: test audit lint-format status
-	echo "✅ Pipeline local aprovada!"
+	$(UI) ok "Pipeline local aprovada!"
+
+### ================================
+### GITHUB ACTIONS & CI/CD
+### ================================
+actions:
+	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py summary $(ACTIONS_REPOS)
+
+actions-audit:
+	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py audit $(ACTIONS_REPOS)
+
+actions-logs:
+	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py logs-failed $(ACTIONS_REPOS)
+
+actions-logs-all:
+	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py logs-all $(ACTIONS_REPOS)
+
+actions-rerun:
+	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py rerun $(ACTIONS_REPOS)
+
+actions-cancel:
+	PYTHONDONTWRITEBYTECODE=1 python3 .scripts/actions.py cancel $(ACTIONS_REPOS)
 
 ### ================================
 ### CLEANUP
 ### ================================
 clean:
-	echo "🧹 Limpando artefatos, caches e ambientes virtuais no Venture..."
+	$(UI) step "Limpando artefatos, caches e ambientes virtuais no Venture..."
 	for entry in $(PRIVATE_REPOS); do \
 		r=$${entry%%:*}; \
 		if [ -e "$$r/Makefile" ]; then \
@@ -229,4 +254,4 @@ clean:
 	find . -type d -name ".pytest_cache" -exec rm -rf {} + 2> "/dev/null" || true
 	find . -type d -name ".ruff_cache" -exec rm -rf {} + 2> "/dev/null" || true
 	find . -type d -name ".mypy_cache" -exec rm -rf {} + 2> "/dev/null" || true
-	echo "✅ Limpeza do Venture concluída!"
+	$(UI) ok "Limpeza do Venture concluída!"

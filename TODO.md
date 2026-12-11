@@ -4,7 +4,7 @@
 
 ---
 
-## 📊 Status dos Produtos & Iniciativas
+## 📊 Matriz de Maturidade
 
 | Produto       | Foco Operacional                                         |  Maturidade  | Tecnologias Centrais                     |
 | :------------ | :------------------------------------------------------- | :----------: | :--------------------------------------- |
@@ -13,6 +13,6 @@
 
 ---
 
-## 🎯 Backlog & Tarefas
+## 📌 Backlog & Próximas Evoluções
 
 _Nenhuma tarefa pendente no momento._
