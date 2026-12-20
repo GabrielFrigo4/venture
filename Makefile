@@ -255,3 +255,17 @@ clean:
 	find . -type d -name ".ruff_cache" -exec rm -rf {} + 2> "/dev/null" || true
 	find . -type d -name ".mypy_cache" -exec rm -rf {} + 2> "/dev/null" || true
 	$(UI) ok "Limpeza do Venture concluída!"
+
+sync-template:
+	if [ -n "$(ONLY)" ]; then \
+		PYTHONDONTWRITEBYTECODE=1 python3 -B .scripts/sync-template.py --workspace-root . --only "$(ONLY)"; \
+	else \
+		PYTHONDONTWRITEBYTECODE=1 python3 -B .scripts/sync-template.py --workspace-root .; \
+	fi
+
+sync-template-check:
+	if [ -n "$(ONLY)" ]; then \
+		PYTHONDONTWRITEBYTECODE=1 python3 -B .scripts/sync-template.py --check --workspace-root . --only "$(ONLY)"; \
+	else \
+		PYTHONDONTWRITEBYTECODE=1 python3 -B .scripts/sync-template.py --check --workspace-root .; \
+	fi
