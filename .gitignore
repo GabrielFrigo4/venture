@@ -101,3 +101,10 @@ vgcore.*
 *.asc
 id_rsa*
 id_ed25519*
+
+# template:sync:local:start venture
+# ================================================================
+# PROJECT & STACK SPECIFIC ARTIFACTS
+# ================================================================
+OptiLaser/
+# template:sync:local:end venture
