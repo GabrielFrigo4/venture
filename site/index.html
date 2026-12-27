@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Venture Hub: Produtos de software, OptiLaser, Go, OR-Tools e PocketBase.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <link rel="canonical" href="https://vnt.gabrielfrigo.dev.br/">
+  <meta name="theme-color" content="#080b10">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Venture Hub">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://vnt.gabrielfrigo.dev.br/">
+  <meta property="og:title" content="Venture Hub: Produtos, OptiLaser &amp; Motores de Decisão">
+  <meta property="og:description" content="Venture Hub: Produtos de software, OptiLaser, Go, OR-Tools e PocketBase.">
+  <meta property="og:image" content="https://vnt.gabrielfrigo.dev.br/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Card visual do Venture Hub: Produtos, OptiLaser e Motores de Decisão em vnt.gabrielfrigo.dev.br">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Venture Hub: Produtos, OptiLaser &amp; Motores de Decisão">
+  <meta name="twitter:description" content="Venture Hub: Produtos de software, OptiLaser, Go, OR-Tools e PocketBase.">
+  <meta name="twitter:image" content="https://vnt.gabrielfrigo.dev.br/og.png">
+  <title>Venture Hub: Produtos, OptiLaser &amp; Motores de Decisão</title>
+  <link rel="stylesheet" href="eco-theme.css">
+  <style>:root { --accent: #f5b942; --accent-rgb: 245, 185, 66; }</style>
+</head>
+<body data-site="vnt" data-repo="https://github.com/GabrielFrigo4/venture" data-repo-label="GabrielFrigo4/venture">
+  <div id="eco-bar-mount"></div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="#">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Venture Hub</span>
+        <span class="brand-sub">vnt</span>
+      </a>
+      <nav class="site-nav" aria-label="Seções">
+        <a href="#optilaser">OptiLaser</a>
+        <a href="#stack">Stack</a>
+        <a href="#deploy">Hospedagem</a>
+        <a href="#estrutura">Estrutura</a>
+        <a href="https://github.com/GabrielFrigo4/venture">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-kicker">vnt.gabrielfrigo.dev.br &bull; Go &bull; OR-Tools &bull; PocketBase &bull; Podman</div>
+      <h1>Produtos de software e motores de decisão.</h1>
+      <p class="hero-lead">
+        Orquestrador federado de soluções comerciais e engenharia algorítmica aplicada ao mercado de Gabriel Frigo. Concentra backends enxutos, pesquisa operacional exata e infraestrutura soberana para problemas reais de alocação e logística.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#optilaser">Conhecer o OptiLaser</a>
+        <a class="btn" href="https://github.com/GabrielFrigo4/venture">Hub no GitHub</a>
+      </div>
+
+      <div class="kpi-grid" aria-label="Métricas de mercado do OptiLaser">
+        <div class="kpi">
+          <span class="kpi-val">&lt; 3s</span>
+          <span class="kpi-label">Escala VRPTW ótima</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-val">R$ 48M/ano</span>
+          <span class="kpi-label">TAM estimado (Brasil)</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-val">R$ 7,2M/ano</span>
+          <span class="kpi-label">SAM (~750 locadoras)</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-val">R$ 288k/ano</span>
+          <span class="kpi-label">SOM Ano 1 (Grande SP)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="optilaser">
+      <div class="section-head">
+        <span class="section-kicker">Produto Proprietário // v0.1.0</span>
+        <h2>OptiLaser: motor de decisão logística para o "Dia do Laser"</h2>
+        <p class="section-desc">
+          O <strong>OptiLaser</strong> resolve matematicamente o Roteamento de Veículos com Janelas de Tempo (VRPTW) acoplado à alocação de insumos não-renováveis (saldo de disparos das ponteiras) para locadoras de equipamentos médico-estéticos (lasers de depilação, criolipólise e Ultraformer). O repositório é privado e clonável via <code>make clone</code> com credenciais SSH válidas.
+        </p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3>Trava de ponteiras e disparos</h3>
+            <span class="tag tag-accent">01 // Restrição Física</span>
+          </div>
+          <p>
+            Ponteiras possuem limite físico de disparos. Entregar máquina sem saldo interrompe atendimentos no meio do dia, causando perda imediata da diária (R$ 1.200 a R$ 2.500) e quebra contratual. O solver trata o saldo como restrição rígida.
+          </p>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>Fim da redundância de frota</h3>
+            <span class="tag tag-accent">02 // Escala Combinatória</span>
+          </div>
+          <p>
+            Janelas de entrega estritas (ex.: 06h00 a 06h30, 07h00 a 07h30) fazem a alocação manual colapsar após 10 a 15 equipamentos. O motor elimina vans subutilizadas e destrava a expansão da operação sem inflar a equipe.
+          </p>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>Perfis Free vs Pro em produção</h3>
+            <span class="tag tag-ok">03 // Proteção de Recursos</span>
+          </div>
+          <p>
+            Em <code>ENV="development"</code>, o solver C++ via CGo roda sem travas. Em <code>ENV="production"</code>, contas demo recebem simulação com atraso proposital de 3 segundos para proteger CPU, enquanto contas Pro acessam o solver real em menos de 3s.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="stack">
+      <div class="section-head">
+        <span class="section-kicker">Arquitetura Mínima</span>
+        <h2>Stack cirúrgica: Go + PocketBase + OR-Tools</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Camada</th>
+              <th>Tecnologia</th>
+              <th>Função no Sistema</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Backend &amp; Core API</td>
+              <td><code>Go (Golang)</code></td>
+              <td>API REST concorrente, baixo consumo de memória e binário único estático.</td>
+            </tr>
+            <tr>
+              <td>Banco de Dados &amp; Auth</td>
+              <td><code>PocketBase</code></td>
+              <td>SQLite WAL embarcado, autenticação, API em tempo real e painel administrativo.</td>
+            </tr>
+            <tr>
+              <td>Motor de Otimização</td>
+              <td><code>Google OR-Tools (C++ / CGo)</code></td>
+              <td>Solver CP-SAT e Routing Library para VRPTW e alocação de disparos em menos de 3 segundos.</td>
+            </tr>
+            <tr>
+              <td>Frontend &amp; UI</td>
+              <td><code>SvelteKit 5 + TypeScript</code></td>
+              <td>SPA estática embutida no binário Go via <code>//go:embed all:dist</code> com mapas Leaflet.</td>
+            </tr>
+            <tr>
+              <td>Geolocalização &amp; Infra</td>
+              <td><code>Haversine / OSRM, Podman, OpenTofu, Caddy</code></td>
+              <td>Matriz N x N baseada em OpenStreetMap sem vendor lock-in, containers rootless e TLS automático.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="deploy">
+      <div class="section-head">
+        <span class="section-kicker">Topologia Multi-Nível</span>
+        <h2>Hierarquia de hospedagem em 3 níveis</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3>FreeBSD Local (Sylve.io)</h3>
+            <span class="tag tag-accent">Prioridade 1 // P1</span>
+          </div>
+          <p>
+            Hospedagem soberana em FreeBSD 15 com Jails BastilleBSD, VMs Bhyve e pools ZFS, exposta via túnel WireGuard (Oracle OCI) ou Cloudflare Tunnel. Custo zero de infraestrutura com alta disponibilidade.
+          </p>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>FreeBSD Dedicado (Server Space)</h3>
+            <span class="tag tag-accent">Prioridade 2 // P2</span>
+          </div>
+          <p>
+            Expansão em nuvem com VPS dedicada rodando FreeBSD 15 nativo, preservando integridade Unix e isolamento por ZFS e Jails sem camada de emulação.
+          </p>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>Nuvem Linux Nacional (Magalu Cloud)</h3>
+            <span class="tag tag-accent">Prioridade 3 // P3</span>
+          </div>
+          <p>
+            VM Rocky Linux 10 LTS provisionada com OpenTofu (<code>deploy/tofu/</code>), proxy reverso Caddy e Podman rootless em data centers SP/ABC para contingência nacional.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="estrutura">
+      <div class="section-head">
+        <span class="section-kicker">Estrutura Real</span>
+        <h2>Organização do repositório OptiLaser</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <h3>Diretórios principais</h3>
+            <span class="tag tag-accent">01 // Produto</span>
+          </div>
+          <p>
+            Desenvolvimento em paridade entre FreeBSD 15.1 (KDE 6) e Fedora 44 (GNOME) com Makefile estritamente POSIX compatível com <code>gmake</code> e <code>bmake</code>.
+          </p>
+          <div class="card-meta">
+            <span class="tag">cmd/optilaser</span>
+            <span class="tag">internal/server</span>
+            <span class="tag">internal/solver</span>
+            <span class="tag">web/svelte</span>
+            <span class="tag">deploy/bastille</span>
+            <span class="tag">deploy/incus</span>
+            <span class="tag">deploy/tofu</span>
+            <span class="tag">docs</span>
+            <span class="tag">manifesto</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>Licença e acesso</h3>
+            <span class="tag tag-ok">02 // Governança</span>
+          </div>
+          <p>
+            Software proprietário e confidencial (OptiLaser Technologies). O Hub público (<code>GabrielFrigo4/venture</code>) gerencia a orquestração e os princípios de engenharia (<code>PRINCIPLES.md</code> e <code>AGENTS.md</code>).
+          </p>
+          <div class="card-meta">
+            <span class="tag">Go 1.27</span>
+            <span class="tag">POSIX Make</span>
+            <span class="tag">Podman OCI</span>
+            <span class="tag">Acesso Privado (SSH)</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="eco-footer-mount"></div>
+  <script src="eco-nav.js" defer></script>
+</body>
+</html>

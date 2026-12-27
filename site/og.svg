@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#f5b942" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#f5b942" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#202c3d" stroke-opacity="0.4" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#080b10"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="44" y="44" width="1112" height="542" rx="18" fill="#0f141c" fill-opacity="0.72" stroke="#202c3d" stroke-width="1.5"/>
+  <rect x="44" y="44" width="1112" height="4" rx="2" fill="#f5b942" fill-opacity="0.85"/>
+
+  <!-- Brand badge -->
+  <rect x="88" y="96" width="48" height="48" rx="10" fill="#f5b942" fill-opacity="0.14" stroke="#f5b942" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="112" y="128" fill="#f5b942" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="700" text-anchor="middle">V</text>
+  <text x="154" y="117" fill="#f5b942" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="2">VENTURE HUB // PRODUTOS &amp; OR</text>
+  <text x="154" y="138" fill="#93a6bf" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">vnt.gabrielfrigo.dev.br</text>
+
+  <!-- Title & Subtitle -->
+  <text x="88" y="256" fill="#e9eff8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-1">Venture Hub</text>
+  <text x="88" y="318" fill="#e9eff8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="36" font-weight="600" letter-spacing="-0.5">Produtos de software e motores de decisão.</text>
+  <text x="88" y="378" fill="#93a6bf" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="23">OptiLaser: roteamento VRPTW e alocação de insumos com solver</text>
+  <text x="88" y="410" fill="#93a6bf" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="23">Google OR-Tools, Go, PocketBase e infraestrutura soberana.</text>
+
+  <!-- Chips -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600">
+    <rect x="88" y="476" width="120" height="34" rx="7" fill="#f5b942" fill-opacity="0.14" stroke="#f5b942" stroke-opacity="0.45"/>
+    <text x="148" y="498" fill="#f5b942" text-anchor="middle">OptiLaser</text>
+    <rect x="220" y="476" width="100" height="34" rx="7" fill="#58a6ff" fill-opacity="0.14" stroke="#58a6ff" stroke-opacity="0.45"/>
+    <text x="270" y="498" fill="#58a6ff" text-anchor="middle">Go</text>
+    <rect x="332" y="476" width="120" height="34" rx="7" fill="#38e59a" fill-opacity="0.14" stroke="#38e59a" stroke-opacity="0.45"/>
+    <text x="392" y="498" fill="#38e59a" text-anchor="middle">OR-Tools</text>
+    <rect x="464" y="476" width="132" height="34" rx="7" fill="#f5b942" fill-opacity="0.14" stroke="#f5b942" stroke-opacity="0.45"/>
+    <text x="530" y="498" fill="#f5b942" text-anchor="middle">PocketBase</text>
+    <rect x="608" y="476" width="104" height="34" rx="7" fill="#58a6ff" fill-opacity="0.14" stroke="#58a6ff" stroke-opacity="0.45"/>
+    <text x="660" y="498" fill="#58a6ff" text-anchor="middle">Podman</text>
+  </g>
+
+  <!-- Technical marker -->
+  <text x="1112" y="500" fill="#667992" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end">VRPTW &lt; 3s // FREEBSD + LINUX</text>
+  <line x1="88" y1="538" x2="1112" y2="538" stroke="#202c3d" stroke-width="1"/>
+  <text x="88" y="564" fill="#667992" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">OptiLaser Technologies // Motores de Decisão Aplicados</text>
+  <text x="1112" y="564" fill="#f5b942" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end">https://vnt.gabrielfrigo.dev.br/</text>
+</svg>
