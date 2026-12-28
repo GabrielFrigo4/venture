@@ -25,11 +25,15 @@ O repositório **Venture** orquestra iniciativas comerciais, produtos digitais d
 ```mermaid
 flowchart TD
     subgraph VH ["💼 Venture Hub"]
-        direction TB
-        OL["⚡ OptiLaser<br/>Motor de Decisão Logística (VRPTW) & Copiloto Operacional<br/>Locação de Equipamentos Médicos/Estéticos • Go + PocketBase + OR-Tools"]
+        direction LR
+        OL["`**OptiLaser**
+• Motor de Decisão Logística (VRPTW)
+• Go + PocketBase + OR-Tools`"]
+        OR["`**Orbs**
+• Avaliação Discursiva Local-First
+• Tríade Pura (Forge / Pack / Core) • Rust`"]
+        OL ~~~ OR
     end
-
-    VH --> OL
 ```
 
 ---
@@ -39,6 +43,7 @@ flowchart TD
 | Componente      | Foco & Responsabilidade                                                               | Tecnologias Centrais                    | Status de Acesso                                                   |
 | :-------------- | :------------------------------------------------------------------------------------ | :-------------------------------------- | :----------------------------------------------------------------- |
 | **`OptiLaser`** | Roteirização ótima com janelas de tempo, controle de disparos e dashboard operacional | Go, Google OR-Tools, PocketBase, Podman | 🔒 Privado (clonável via `make clone` com credenciais SSH válidas) |
+| **`Orbs`**      | Avaliação discursiva _local-first_ auditável (`Forge → Pack → Core`) e laboratório    | Rust (workspace `std`, WASM, CLI)       | 🔒 Privado (`GabrielFrigo4/Orbs`)                                  |
 
 ---
 

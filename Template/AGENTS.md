@@ -23,8 +23,8 @@
 
 ## 3. Contrato e Soberanias (Venture Hub)
 
-- **Stack e papel:** Produtos comerciais, startups e motores de decisão logística (Go, OR-Tools, PocketBase, SvelteKit, containers/jails).
-- **Soberanias intocáveis:** Preserva dual-flavor Linux/FreeBSD, testes backend/frontend isolados e artefatos de deploy em `deploy/`.
+- **Stack e papel:** Produtos comerciais, startups, pesquisa aplicada e motores de decisão (multi-stack conforme cada projeto — sem stack fixa imposta pelo template).
+- **Soberanias intocáveis:** Cada repositório define sua própria stack, política de licença (pública ou proprietária/confidencial), suíte de testes isolada e estratégia de entrega.
 
 <!-- template:sync:local:end repo -->
 
