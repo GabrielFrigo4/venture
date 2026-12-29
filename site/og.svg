@@ -17,32 +17,36 @@
   <!-- Brand badge -->
   <rect x="88" y="96" width="48" height="48" rx="10" fill="#f5b942" fill-opacity="0.14" stroke="#f5b942" stroke-opacity="0.5" stroke-width="1.5"/>
   <text x="112" y="128" fill="#f5b942" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="700" text-anchor="middle">V</text>
-  <text x="154" y="117" fill="#f5b942" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="2">VENTURE HUB // PRODUTOS &amp; OR</text>
+  <text x="154" y="117" fill="#f5b942" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="2">VENTURE HUB // PRODUTOS &amp; P&amp;D</text>
   <text x="154" y="138" fill="#93a6bf" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">vnt.gabrielfrigo.dev.br</text>
 
   <!-- Title & Subtitle -->
   <text x="88" y="256" fill="#e9eff8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-1">Venture Hub</text>
   <text x="88" y="318" fill="#e9eff8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="36" font-weight="600" letter-spacing="-0.5">Produtos de software e motores de decisão.</text>
-  <text x="88" y="378" fill="#93a6bf" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="23">OptiLaser: roteamento VRPTW e alocação de insumos com solver</text>
-  <text x="88" y="410" fill="#93a6bf" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="23">Google OR-Tools, Go, PocketBase e infraestrutura soberana.</text>
+  <text x="88" y="378" fill="#93a6bf" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="23">Orbs: avaliação discursiva local-first auditável em Rust.</text>
+  <text x="88" y="410" fill="#93a6bf" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="23">OptiLaser: roteamento VRPTW com OR-Tools, Go e PocketBase.</text>
 
   <!-- Chips -->
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600">
-    <rect x="88" y="476" width="120" height="34" rx="7" fill="#f5b942" fill-opacity="0.14" stroke="#f5b942" stroke-opacity="0.45"/>
-    <text x="148" y="498" fill="#f5b942" text-anchor="middle">OptiLaser</text>
-    <rect x="220" y="476" width="100" height="34" rx="7" fill="#58a6ff" fill-opacity="0.14" stroke="#58a6ff" stroke-opacity="0.45"/>
-    <text x="270" y="498" fill="#58a6ff" text-anchor="middle">Go</text>
-    <rect x="332" y="476" width="120" height="34" rx="7" fill="#38e59a" fill-opacity="0.14" stroke="#38e59a" stroke-opacity="0.45"/>
-    <text x="392" y="498" fill="#38e59a" text-anchor="middle">OR-Tools</text>
-    <rect x="464" y="476" width="132" height="34" rx="7" fill="#f5b942" fill-opacity="0.14" stroke="#f5b942" stroke-opacity="0.45"/>
-    <text x="530" y="498" fill="#f5b942" text-anchor="middle">PocketBase</text>
-    <rect x="608" y="476" width="104" height="34" rx="7" fill="#58a6ff" fill-opacity="0.14" stroke="#58a6ff" stroke-opacity="0.45"/>
-    <text x="660" y="498" fill="#58a6ff" text-anchor="middle">Podman</text>
+    <rect x="88" y="476" width="90" height="34" rx="7" fill="#38e59a" fill-opacity="0.14" stroke="#38e59a" stroke-opacity="0.45"/>
+    <text x="133" y="498" fill="#38e59a" text-anchor="middle">Orbs</text>
+    <rect x="190" y="476" width="114" height="34" rx="7" fill="#f5b942" fill-opacity="0.14" stroke="#f5b942" stroke-opacity="0.45"/>
+    <text x="247" y="498" fill="#f5b942" text-anchor="middle">OptiLaser</text>
+    <rect x="316" y="476" width="80" height="34" rx="7" fill="#38e59a" fill-opacity="0.14" stroke="#38e59a" stroke-opacity="0.45"/>
+    <text x="356" y="498" fill="#38e59a" text-anchor="middle">Rust</text>
+    <rect x="408" y="476" width="66" height="34" rx="7" fill="#58a6ff" fill-opacity="0.14" stroke="#58a6ff" stroke-opacity="0.45"/>
+    <text x="441" y="498" fill="#58a6ff" text-anchor="middle">Go</text>
+    <rect x="486" y="476" width="110" height="34" rx="7" fill="#38e59a" fill-opacity="0.14" stroke="#38e59a" stroke-opacity="0.45"/>
+    <text x="541" y="498" fill="#38e59a" text-anchor="middle">OR-Tools</text>
+    <rect x="608" y="476" width="124" height="34" rx="7" fill="#f5b942" fill-opacity="0.14" stroke="#f5b942" stroke-opacity="0.45"/>
+    <text x="670" y="498" fill="#f5b942" text-anchor="middle">PocketBase</text>
+    <rect x="744" y="476" width="96" height="34" rx="7" fill="#58a6ff" fill-opacity="0.14" stroke="#58a6ff" stroke-opacity="0.45"/>
+    <text x="792" y="498" fill="#58a6ff" text-anchor="middle">Podman</text>
   </g>
 
   <!-- Technical marker -->
-  <text x="1112" y="500" fill="#667992" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" text-anchor="end">VRPTW &lt; 3s // FREEBSD + LINUX</text>
+  <text x="1112" y="498" fill="#667992" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end">LOCAL-FIRST // VRPTW &lt; 3s</text>
   <line x1="88" y1="538" x2="1112" y2="538" stroke="#202c3d" stroke-width="1"/>
-  <text x="88" y="564" fill="#667992" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">OptiLaser Technologies // Motores de Decisão Aplicados</text>
+  <text x="88" y="564" fill="#667992" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">Orbs Tech Solutions // OptiLaser Technologies</text>
   <text x="1112" y="564" fill="#f5b942" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="end">https://vnt.gabrielfrigo.dev.br/</text>
 </svg>

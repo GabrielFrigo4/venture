@@ -32,7 +32,7 @@
 
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="site-brand" href="#">
+      <a class="site-brand" href="#topo">
         <span class="brand-dot" aria-hidden="true"></span>
         <span>Venture Hub</span>
         <span class="brand-sub">vnt</span>
@@ -48,9 +48,9 @@
     </div>
   </header>
 
-  <main class="wrap">
+  <main class="wrap" id="topo">
     <section class="hero">
-      <div class="hero-kicker">vnt.gabrielfrigo.dev.br &bull; Go &bull; OR-Tools &bull; PocketBase &bull; Podman</div>
+      <div class="hero-kicker">vnt.gabrielfrigo.dev.br &bull; Rust &bull; Go &bull; OR-Tools &bull; PocketBase &bull; Podman</div>
       <h1>Produtos de software e motores de decisão.</h1>
       <p class="hero-lead">
         Orquestrador federado de soluções comerciais e engenharia algorítmica aplicada ao mercado de Gabriel Frigo. Concentra backends enxutos, pesquisa operacional exata e infraestrutura soberana para problemas reais de alocação e logística.
@@ -61,22 +61,22 @@
         <a class="btn" href="https://github.com/GabrielFrigo4/venture">Hub no GitHub</a>
       </div>
 
-      <div class="kpi-grid" aria-label="Métricas de mercado do OptiLaser">
+      <div class="kpi-grid" aria-label="Indicadores de produtos do Venture Hub">
+        <div class="kpi">
+          <span class="kpi-val">2 Produtos</span>
+          <span class="kpi-label">Orbs &amp; OptiLaser ativos</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-val">6 Crates</span>
+          <span class="kpi-label">Workspace Rust (Orbs)</span>
+        </div>
         <div class="kpi">
           <span class="kpi-val">&lt; 3s</span>
-          <span class="kpi-label">Escala VRPTW ótima</span>
+          <span class="kpi-label">Escala VRPTW ótima (OptiLaser)</span>
         </div>
         <div class="kpi">
           <span class="kpi-val">R$ 48M/ano</span>
-          <span class="kpi-label">TAM estimado (Brasil)</span>
-        </div>
-        <div class="kpi">
-          <span class="kpi-val">R$ 7,2M/ano</span>
-          <span class="kpi-label">SAM (~750 locadoras)</span>
-        </div>
-        <div class="kpi">
-          <span class="kpi-val">R$ 288k/ano</span>
-          <span class="kpi-label">SOM Ano 1 (Grande SP)</span>
+          <span class="kpi-label">TAM estimado OptiLaser (Brasil)</span>
         </div>
       </div>
     </section>
@@ -246,13 +246,32 @@
     <section class="section" id="estrutura">
       <div class="section-head">
         <span class="section-kicker">Estrutura Real</span>
-        <h2>Organização do repositório OptiLaser</h2>
+        <h2>Organização dos repositórios do Venture Hub</h2>
       </div>
       <div class="grid">
         <article class="card">
           <div class="card-top">
-            <h3>Diretórios principais</h3>
-            <span class="tag tag-accent">01 // Produto</span>
+            <h3>Orbs (Rust workspace)</h3>
+            <span class="tag tag-accent">01 // Local-First</span>
+          </div>
+          <p>
+            Workspace Rust edition 2024 com núcleo compartilhado, compilação offline de Packs, serviço institucional, WASM e laboratórios de validação empírica.
+          </p>
+          <div class="card-meta">
+            <span class="tag">crates/orbs-pack</span>
+            <span class="tag">crates/orbs-core</span>
+            <span class="tag">crates/orbs-forge</span>
+            <span class="tag">crates/orbs-wasm</span>
+            <span class="tag">crates/orbs-service</span>
+            <span class="tag">crates/orbs-cli</span>
+            <span class="tag">docs</span>
+            <span class="tag">labs</span>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>OptiLaser (Go + Svelte)</h3>
+            <span class="tag tag-accent">02 // Produto</span>
           </div>
           <p>
             Desenvolvimento em paridade entre FreeBSD 15.1 (KDE 6) e Fedora 44 (GNOME) com Makefile estritamente POSIX compatível com <code>gmake</code> e <code>bmake</code>.
@@ -263,7 +282,9 @@
             <span class="tag">internal/solver</span>
             <span class="tag">web/svelte</span>
             <span class="tag">deploy/bastille</span>
+            <span class="tag">deploy/caddy</span>
             <span class="tag">deploy/incus</span>
+            <span class="tag">deploy/openrc</span>
             <span class="tag">deploy/tofu</span>
             <span class="tag">docs</span>
             <span class="tag">manifesto</span>
@@ -272,12 +293,13 @@
         <article class="card">
           <div class="card-top">
             <h3>Licença e acesso</h3>
-            <span class="tag tag-ok">02 // Governança</span>
+            <span class="tag tag-ok">03 // Governança</span>
           </div>
           <p>
-            Software proprietário e confidencial (OptiLaser Technologies). O Hub público (<code>GabrielFrigo4/venture</code>) gerencia a orquestração e os princípios de engenharia (<code>PRINCIPLES.md</code> e <code>AGENTS.md</code>).
+            Softwares proprietários e confidenciais (Orbs Tech Solutions e OptiLaser Technologies). O Hub público (<code>GabrielFrigo4/venture</code>) gerencia a orquestração e os princípios de engenharia (<code>PRINCIPLES.md</code> e <code>AGENTS.md</code>).
           </p>
           <div class="card-meta">
+            <span class="tag">Rust 2024</span>
             <span class="tag">Go 1.27</span>
             <span class="tag">POSIX Make</span>
             <span class="tag">Podman OCI</span>

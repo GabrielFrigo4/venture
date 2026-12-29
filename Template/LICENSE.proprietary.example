@@ -1,0 +1,17 @@
+All rights reserved — {{PROJECT_NAME}}
+
+Copyright (c) 2026 {{PROJECT_NAME}}
+
+Proprietary and Confidential.
+
+This software, its source code, documentation, models, algorithms, and any
+associated artifacts are the exclusive property of the copyright holder.
+No part of this repository may be copied, modified, distributed, sublicensed,
+reverse-engineered, or disclosed to any third party without prior explicit
+written authorization from the copyright holder.
+
+Usage Note:
+Before sharing or publishing a proprietary repository derived from Venture
+Template, replace the default `LICENSE` file with this text (updated with the
+legal holder name and year) and verify that `README.md` reflects the chosen
+license policy.
