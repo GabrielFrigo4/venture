@@ -10,13 +10,13 @@ Projetos derivados do `Venture/Template` abrigam produtos comerciais, protótipo
 
 ## 1. Licenciamento Explícito
 
-- O arquivo `LICENSE` incluído pelo template é apenas um *default* inicial; revise e defina explicitamente a licença final (comercial/proprietária ou open source) **antes** de qualquer publicação externa.
+- O arquivo `LICENSE` incluído pelo template é apenas um _default_ inicial; revise e defina explicitamente a licença final (comercial/proprietária ou open source) **antes** de qualquer publicação externa.
 - Quando optar por licença proprietária, utilize `LICENSE.proprietary.example` como base e atualize o `README.md` de forma coerente.
 
 ## 2. Decisões Arquiteturais (ADRs)
 
 - Registre escolhas técnicas relevantes (stack, persistência, deploy, trade-offs de performance e segurança) em `docs/adr/` usando `docs/adr/0000-template.md`.
-- Preserve o histórico de decisões: ao substituir uma decisão, marque o ADR anterior como *Substituído* e aponte para o novo em vez de apagá-lo.
+- Preserve o histórico de decisões: ao substituir uma decisão, marque o ADR anterior como _Substituído_ e aponte para o novo em vez de apagá-lo.
 
 ## 3. Segurança, Dados & Releases Reproduzíveis
 
