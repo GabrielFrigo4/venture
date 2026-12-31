@@ -43,7 +43,7 @@ flowchart TD
 | Componente      | Foco & Responsabilidade                                                               | Tecnologias Centrais                    | Status de Acesso                                                   |
 | :-------------- | :------------------------------------------------------------------------------------ | :-------------------------------------- | :----------------------------------------------------------------- |
 | **`OptiLaser`** | Roteirização ótima com janelas de tempo, controle de disparos e dashboard operacional | Go, Google OR-Tools, PocketBase, Podman | 🔒 Privado (clonável via `make clone` com credenciais SSH válidas) |
-| **`Orbs`**      | Avaliação discursiva _local-first_ auditável (`Forge → Pack → Core`) e laboratório    | Rust (workspace `std`, WASM, CLI)       | 🔒 Privado (`GabrielFrigo4/Orbs`)                                  |
+| **`Orbs`**      | Avaliação discursiva _local-first_ auditável (`Forge → Pack → Core`) e laboratório    | Rust (workspace `std`, WASM, CLI)       | 🔒 Privado (`GabrielFrigo4/orbs`)                                  |
 
 ---
 

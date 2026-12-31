@@ -14,7 +14,7 @@ PY  = $(PYTHON) -B -X utf8
 UI  = $(PY) .scripts/_ui.py
 HUB = $(PY) .scripts/hub.py
 
-ACTIONS_REPOS = . OptiLaser
+ACTIONS_REPOS = . OptiLaser Orbs
 
 .PHONY: help clone pull upgit status test audit format prettier lint-format hooks ci main clean \
 	actions actions-audit actions-logs actions-logs-all actions-rerun actions-cancel \
